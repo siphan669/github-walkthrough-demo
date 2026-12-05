@@ -61,7 +61,7 @@ The renderer measures the real audio. If the total is over 60 s it speeds the vo
 ```
 
 Field rules:
-- `title`: 2–5 words on screen (uppercased automatically). `hook.subtitle` and `cta.subtitle` are optional.
+- `title`: 2–5 words on screen (uppercased automatically). Use `\n` to force a clean line break. In `items`, prefer ½ ¼ ¾ over 1/2 ("1½ cups" reads better than "1 1/2"). `hook.subtitle` and `cta.subtitle` are optional.
 - `items`: ≤ 10 entries (≤ 9 keeps one large column), each ≤ 26 characters, with digits/fractions. List them in the same order
   they are spoken. Each item pops in when its main word is spoken, so say every item in `voice`.
 - `focus`: optional `[x, y]` in 0–1 of the hero photo to center Ken Burns moves on the best-looking part.

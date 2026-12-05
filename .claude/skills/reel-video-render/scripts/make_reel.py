@@ -78,6 +78,9 @@ def text_w(txt: str, f) -> int:
 
 
 def wrap(txt: str, f, max_w: int) -> list[str]:
+    """Word-wrap to max_w; an explicit newline in the text forces a line break."""
+    if "\n" in txt:
+        return [l for part in txt.split("\n") for l in wrap(part, f, max_w)]
     words, lines, cur = txt.split(), [], ""
     for w in words:
         t = (cur + " " + w).strip()

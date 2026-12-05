@@ -1,0 +1,64 @@
+{
+  "dish": "Holiday Sugar Cookie Bars",
+  "images": ["dish.jpg"],
+  "voice": { "engine": "auto", "voice": "af_heart", "speed": 1.05 },
+  "sfx": true,
+  "music": null,
+  "scenes": [
+    {
+      "type": "hook",
+      "title": "No rolling.\nNo cutters.",
+      "subtitle": "Holiday sugar\ncookie bars",
+      "focus": [0.5, 0.55],
+      "voice": "No rolling, no cookie cutters. These holiday sugar cookie bars bake in one pan and disappear even faster."
+    },
+    {
+      "type": "ingredients",
+      "title": "You'll need",
+      "items": ["1 cup butter, softened", "1½ cups sugar", "2 eggs", "1 tbsp vanilla", "3 cups flour", "1 tsp baking powder", "½ tsp salt", "½ cup sprinkles"],
+      "voice": "You'll need one cup of softened butter, one and a half cups of sugar, two eggs, vanilla, three cups of flour, baking powder, salt, and red and green sprinkles."
+    },
+    {
+      "type": "step",
+      "title": "Cream it",
+      "focus": [0.33, 0.62],
+      "voice": "Beat the butter and sugar until fluffy, about two minutes. Mix in the eggs and vanilla."
+    },
+    {
+      "type": "step",
+      "title": "Dry + sprinkles",
+      "focus": [0.68, 0.52],
+      "voice": "Stir in the flour, baking powder, and salt just until combined, then fold in the sprinkles."
+    },
+    {
+      "type": "step",
+      "title": "Bake at 350°F",
+      "focus": [0.62, 0.18],
+      "voice": "Press it into a greased nine by thirteen pan. Bake at three hundred fifty degrees for about twenty minutes, until the edges turn golden."
+    },
+    {
+      "type": "step",
+      "title": "Frost & sprinkle",
+      "focus": [0.45, 0.42],
+      "voice": "Once cool, beat butter, powdered sugar, milk, and vanilla into a fluffy frosting. Spread it on and top with more sprinkles."
+    },
+    {
+      "type": "tip",
+      "title": "Stay soft & chewy",
+      "focus": [0.66, 0.56],
+      "voice": "Pro tip: pull them out while the center still looks soft. That's how they stay chewy."
+    },
+    {
+      "type": "reveal",
+      "title": "Look at those layers",
+      "focus": [0.5, 0.55],
+      "voice": "Look at those soft, colorful layers. Perfect for cookie exchanges and holiday parties!"
+    },
+    {
+      "type": "cta",
+      "title": "Save for\nholiday baking",
+      "subtitle": "Follow for festive treats",
+      "voice": "Save this for your holiday baking, and follow for more festive treats."
+    }
+  ]
+}
