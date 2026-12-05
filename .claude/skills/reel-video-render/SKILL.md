@@ -39,6 +39,18 @@ a top progress bar, an optional `@handle`, a white flash + whoosh transition, an
 Key text sits between y≈250 and y≈1350 of 1920 and at least 60 px from the sides.
 Facebook's UI (page name, caption, buttons) covers the bottom ~25 % and the right edge.
 
+## AI video clips (real motion instead of the still photo)
+Any scene can play generated or filmed clips instead of Ken Burns on a photo:
+```json
+{"type": "step", "title": "Cream it", "videos": ["clips/04-cream.mp4"], "voice": "..."}
+```
+- `videos`: 1–2 clips per scene, in order. The scene's time is split evenly between them, and each clip is time-stretched
+  to its share (frames blended when slowed). Clips are cover-cropped to 9:16 and their own audio is dropped.
+- `video_trim`: optional seconds to skip at the start of each clip.
+- `ingredients` blurs the footage behind the card. `cta` plays the footage full-bleed (no photo card).
+- When every scene has `videos`, `images` is optional.
+- See the cooking-reel skill, step 3b, for generating the clips with MiniMax H3.
+
 ## Customizing
 - Fonts: drop a bold display TTF at `.claude/assets/fonts/display.ttf` (e.g. Montserrat ExtraBold or Anton from Google Fonts).
   Otherwise Inter Black or DejaVu Sans Bold is used.

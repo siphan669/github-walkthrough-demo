@@ -56,6 +56,18 @@ python3 .claude/skills/reel-video-render/scripts/gen_images.py --out-dir reels/<
 ```
 Then add the files after the hero photo: `"images": ["dish.jpg", "step1.jpg", "step2.jpg"]` (index 0 = hero).
 
+### 3b. Real-motion AI video clips (when the user wants video, not a still photo)
+No free AI video model runs in this container (no GPU, and free online generators are blocked). The working route is the user's
+connected **vidIQ** account with **MiniMax H3** (`vidiq_generate_video`, `model: minimax-h3`, `duration: 4`, `aspectRatio: 9:16`,
+`voiceover: off_not_suited`). A 4-second 768p clip costs 20 credits, the cheapest per second (12 clips ≈ 48 s ≈ 240 credits).
+1. Check `vidiq_balance` and quote with `vidiq_generation_models_list`. **Ask the user before spending credits.**
+2. Plan 1 clip per scene (2 for long scenes like the hook, bake or frost scenes). Write a vivid prompt per clip that matches the
+   dish photo exactly (colors, frosting, garnish, plate, table), with "Vertical food commercial … No text".
+3. Start all clips in parallel. Poll with `vidiq_job_poll`, then download each `videoUrl` to `reels/<slug>/clips/NN-name.mp4`.
+   The download host `videogen.vidiq.com` must be on the environment's allowed hosts.
+4. Contact-sheet the clips (ffmpeg frames → Read). If a clip is off-topic, regenerate only that one (after asking).
+5. Add `"videos": [...]` to each scene (see reel-video-render). Voiceover, captions and SFX stay free and local.
+
 ### 4. Fast QA pass (≈15 s)
 ```bash
 python3 .claude/skills/reel-video-render/scripts/make_reel.py reels/<slug>/spec.json --stills-only

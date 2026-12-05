@@ -138,6 +138,74 @@ def rounded_card(im: Image.Image, size: tuple[int, int], radius: int, border: in
     return out
 
 
+class VideoSegment:
+    """One AI/stock video clip time-stretched to fill [start, start+dur) of a scene, read sequentially via ffmpeg.
+
+    The clip is cover-cropped to 9:16, its native audio is dropped, and if it must be slowed down
+    the missing frames are blended (ffmpeg framerate filter) for smooth slow motion.
+    """
+
+    def __init__(self, path: Path, start: float, dur: float, fps: int, trim: float = 0.0):
+        self.path, self.start, self.dur, self.fps, self.trim = path, start, dur, fps, trim
+        self.src_dur = max(0.1, probe_duration(path) - trim)
+        self.factor = dur / self.src_dur
+        self.proc = None
+        self.idx = -1
+        self.last: Image.Image | None = None
+
+    def _vf(self) -> str:
+        return (f"setpts=({self.factor:.5f})*(PTS-STARTPTS),framerate=fps={self.fps},"
+                f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},format=rgb24")
+
+    def _read(self) -> Image.Image | None:
+        raw = self.proc.stdout.read(W * H * 3)
+        if len(raw) < W * H * 3:
+            return None
+        return Image.frombytes("RGB", (W, H), raw)
+
+    def frame(self, lt: float) -> Image.Image:
+        want = max(0, int((lt - self.start) * self.fps + 1e-6))
+        if self.proc is None or want < self.idx:
+            self.close()
+            self.proc = subprocess.Popen(
+                ["ffmpeg", "-v", "error", "-ss", f"{self.trim:.3f}", "-i", str(self.path), "-an", "-vf", self._vf(),
+                 "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+            self.idx = -1
+        while self.idx < want:
+            im = self._read()
+            if im is None:
+                break
+            self.last, self.idx = im, self.idx + 1
+        if self.last is None:  # random access fallback
+            self.last = still_from_video(self.path, self.trim + (lt - self.start) / self.factor)
+        return self.last
+
+    def close(self):
+        if self.proc:
+            self.proc.stdout.close()
+            self.proc.kill()
+            self.proc.wait()
+            self.proc = None
+
+
+def probe_duration(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return float(out)
+
+
+def still_from_video(path: Path, t: float) -> Image.Image:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0.0, t):.3f}", "-i", str(path), "-frames:v", "1",
+                          "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},format=rgb24",
+                          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    return Image.frombytes("RGB", (W, H), raw[: W * H * 3])
+
+
+def blurred_backdrop(im: Image.Image) -> Image.Image:
+    small = im.resize((W // 4, H // 4), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(9))
+    return ImageEnhance.Brightness(small.resize((W, H), Image.Resampling.BILINEAR)).enhance(0.5)
+
+
 def gradient_overlay() -> Image.Image:
     a = np.zeros((H, 1), dtype=np.float32)
     y = np.arange(H, dtype=np.float32)[:, None]
@@ -419,8 +487,17 @@ MOTIONS = [  # zoom0, zoom1, fx0, fy0, fx1, fy1
 
 
 class Renderer:
-    def __init__(self, spec: dict, scenes: list[Scene], total: float, photos: list[Photo]):
+    def __init__(self, spec: dict, scenes: list[Scene], total: float, photos: list[Photo],
+                 base_dir: Path = Path("."), fps: int = 30):
         self.spec, self.scenes, self.total, self.photos = spec, scenes, total, photos
+        self.segments: dict[int, list[VideoSegment]] = {}
+        for sc in scenes:
+            vids = sc.spec.get("videos") or ([sc.spec["video"]] if sc.spec.get("video") else [])
+            if vids:
+                share = sc.dur / len(vids)
+                trim = float(sc.spec.get("video_trim", 0.0))
+                self.segments[sc.index] = [VideoSegment((base_dir / v).resolve(), k * share, share, fps, trim)
+                                           for k, v in enumerate(vids)]
         self.grad = gradient_overlay()
         self.handle = spec.get("handle", "")
         n_steps = sum(1 for s in scenes if s.type == "step")
@@ -469,15 +546,35 @@ class Renderer:
         e = ease_in_out(p)
         return ph.frame(z0 + (z1 - z0) * e, fx0 + (fx1 - fx0) * e, fy0 + (fy1 - fy0) * e)
 
+    def video_frame(self, sc: Scene, lt: float) -> Image.Image | None:
+        segs = self.segments.get(sc.index)
+        if not segs:
+            return None
+        for seg in segs:
+            if lt < seg.start + seg.dur or seg is segs[-1]:
+                for other in segs:  # free finished readers
+                    if other is not seg and other.proc and other.start < seg.start:
+                        other.close()
+                return seg.frame(lt)
+        return None
+
+    def close(self):
+        for segs in self.segments.values():
+            for seg in segs:
+                seg.close()
+
     # frame ---------------------------------------------------------------
     def frame(self, t: float) -> Image.Image:
         sc = self.scene_at(t)
         lt = t - sc.start
         ty = sc.type
-        if ty in ("ingredients", "cta"):
+        vid = self.video_frame(sc, lt)
+        if ty == "ingredients":
+            base = (blurred_backdrop(vid) if vid is not None else self.photo_for(sc).blur).convert("RGBA")
+        elif ty == "cta" and vid is None:
             base = self.photo_for(sc).blur.convert("RGBA")
         else:
-            base = self.kenburns(sc, lt).convert("RGBA")
+            base = (vid if vid is not None else self.kenburns(sc, lt)).convert("RGBA")
             base.alpha_composite(self.grad)
         pop_in = 1.0 if (sc.index == 0) else 0.86 + 0.14 * ease_out(lt / 0.18)
 
@@ -576,6 +673,11 @@ class Renderer:
         sub = sc.spec.get("subtitle", "")
         ti = self._cached(("cta_t", sc.index), lambda: boxed_lines(wrap(title, font(84), W - 180), 84, fg=BLACK, bg=YELLOW))
         paste_center(base, ti, W // 2, TITLE_Y - 20, pop_in)
+        if sc.index in self.segments:  # full-bleed video: title on top, subtitle under it
+            if sub:
+                si = self._cached(("cta_s", sc.index), lambda: boxed_lines(wrap(sub.upper(), font(56), W - 200), 56))
+                paste_center(base, si, W // 2, TITLE_Y - 20 + ti.height + 14, pop_in)
+            return
         card = self._cached(("cta_card", sc.index), lambda: rounded_card(self.photos[0].original, (720, 720), 40))
         bob = math.sin(lt * 2.2) * 8
         paste_center(base, card, W // 2, TITLE_Y + ti.height + 20 + bob, 0.94 + 0.06 * pop_in)
@@ -637,18 +739,21 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
 
     imgs = spec.get("images") or ([spec["image"]] if "image" in spec else [])
-    if not imgs:
-        sys.exit("spec needs 'images': [\"dish.jpg\", ...]")
+    has_video = all(s.get("videos") or s.get("video") for s in spec["scenes"])
+    if not imgs and not has_video:
+        sys.exit("spec needs 'images': [\"dish.jpg\", ...] (or 'videos' on every scene)")
     photos = [Photo((base_dir / p).resolve()) for p in imgs]
 
     print(f"[tts] engine={tts.resolve_engine(spec.get('voice', {}).get('engine', 'auto'))} "
           f"voice={spec.get('voice', {}).get('voice') or 'default US female'}")
     scenes, total = build_timeline(spec, args.max_seconds, args.min_seconds)
-    r = Renderer(spec, scenes, total, photos)
+    r = Renderer(spec, scenes, total, photos, base_dir, args.fps)
 
     # cover (frame 0 = hook) + contact sheet of every scene midpoint
     r.frame(0.0).save(out.with_name(out.stem + "_cover.jpg"), quality=92)
     thumbs = [r.frame(sc.start + sc.dur * 0.6).resize((270, 480)) for sc in scenes]
+    r.close()
+    r = Renderer(spec, scenes, total, photos, base_dir, args.fps)  # fresh sequential video readers
     cols = min(6, len(thumbs))
     sheet = Image.new("RGB", (cols * 270, math.ceil(len(thumbs) / cols) * 480), (20, 20, 20))
     for i, th in enumerate(thumbs):
@@ -680,6 +785,7 @@ def main() -> None:
             if i % (args.fps * 5) == 0:
                 print(f"[render] {i / args.fps:5.1f}s / {total:.1f}s", flush=True)
         proc.stdin.close()
+        r.close()
         if proc.wait() != 0:
             sys.exit("ffmpeg failed")
     print(f"[done] {out}  ({total:.1f}s, {W}x{H}@{args.fps}fps)")
