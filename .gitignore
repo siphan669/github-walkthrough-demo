@@ -1,0 +1,7 @@
+# cooking-reel outputs (keep spec.json, post.md and source photos)
+reels/**/*.mp4
+reels/**/*.srt
+reels/**/*_cover.jpg
+reels/**/*_contact.jpg
+reels/**/*_timeline.json
+__pycache__/

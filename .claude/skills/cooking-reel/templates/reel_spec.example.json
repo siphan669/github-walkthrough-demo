@@ -1,0 +1,54 @@
+{
+  "dish": "Creamy Tuscan Chicken",
+  "images": ["dish.jpg"],
+  "handle": "@YourPageName",
+  "voice": { "engine": "auto", "voice": "af_heart", "speed": 1.05 },
+  "sfx": true,
+  "music": null,
+  "music_volume": 0.12,
+  "scenes": [
+    {
+      "type": "hook",
+      "title": "Better than Olive Garden?",
+      "subtitle": "One pan. 20 minutes.",
+      "voice": "This creamy Tuscan chicken tastes like a restaurant dinner, but it's one pan and twenty minutes."
+    },
+    {
+      "type": "ingredients",
+      "title": "You'll need",
+      "items": ["2 chicken breasts", "4 cloves garlic", "1 cup heavy cream", "1/2 cup parmesan", "1/2 cup sun-dried tomatoes", "2 cups spinach", "Italian seasoning", "Salt & pepper"],
+      "voice": "Grab two chicken breasts, four cloves of garlic, a cup of heavy cream, half a cup of parmesan, sun-dried tomatoes, a big handful of spinach, Italian seasoning, salt and pepper."
+    },
+    {
+      "type": "step",
+      "title": "Season & sear",
+      "voice": "Slice the chicken in half so it cooks fast. Season both sides, then sear in a hot oiled pan for five minutes per side until golden. Set it aside."
+    },
+    {
+      "type": "step",
+      "title": "Build the sauce",
+      "voice": "In the same pan, add the garlic and sun-dried tomatoes for one minute. Pour in the cream and stir in the parmesan until it's silky."
+    },
+    {
+      "type": "step",
+      "title": "Spinach + chicken",
+      "voice": "Toss in the spinach until it wilts, then slide the chicken back in and spoon that sauce all over it. Simmer for three minutes."
+    },
+    {
+      "type": "tip",
+      "title": "Don't skip this",
+      "voice": "Pro tip: don't wipe the pan after searing. Those brown bits are pure flavor."
+    },
+    {
+      "type": "reveal",
+      "title": "Look at that sauce",
+      "voice": "And look at that. Serve it over pasta, rice, or with crusty bread for dipping."
+    },
+    {
+      "type": "cta",
+      "title": "Save this for dinner",
+      "subtitle": "Follow for easy recipes",
+      "voice": "Save this so you have it for dinner tonight, and follow for more easy recipes."
+    }
+  ]
+}
