@@ -1,0 +1,64 @@
+{
+  "dish": "Whipped Feta Dip with Roasted Tomatoes",
+  "images": ["dish.jpg"],
+  "voice": { "engine": "auto", "voice": "af_heart", "speed": 1.05 },
+  "sfx": true,
+  "music": null,
+  "scenes": [
+    {
+      "type": "hook",
+      "title": "Gone in\n5 minutes",
+      "subtitle": "Whipped feta +\nroasted tomatoes",
+      "focus": [0.45, 0.42],
+      "voice": "Bring this whipped feta dip to any party, and it'll be gone in five minutes. Watch how easy it is."
+    },
+    {
+      "type": "ingredients",
+      "title": "You'll need",
+      "items": ["8 oz block feta", "½ cup Greek yogurt", "1 tbsp lemon juice", "2 pints cherry tomatoes", "4 cloves garlic, sliced", "¼ cup olive oil", "Red pepper flakes", "Fresh basil + bread"],
+      "voice": "You'll need a block of feta, half a cup of Greek yogurt, lemon juice, two pints of cherry tomatoes, four cloves of garlic, olive oil, red pepper flakes, fresh basil, and crusty bread."
+    },
+    {
+      "type": "step",
+      "title": "Roast at 425°F",
+      "focus": [0.42, 0.35],
+      "voice": "Toss the tomatoes and garlic with olive oil, salt, and red pepper flakes. Roast at four hundred twenty-five degrees for twenty minutes, until they burst."
+    },
+    {
+      "type": "step",
+      "title": "Whip the feta",
+      "focus": [0.25, 0.55],
+      "voice": "Blend the feta, yogurt, and lemon juice, drizzling in olive oil until it's silky smooth."
+    },
+    {
+      "type": "step",
+      "title": "Swoosh & spoon",
+      "focus": [0.5, 0.5],
+      "voice": "Swoosh it into a bowl, then pile on the jammy tomatoes and all those garlicky juices."
+    },
+    {
+      "type": "step",
+      "title": "Basil + bread",
+      "focus": [0.82, 0.72],
+      "voice": "Add fresh basil, and toast thick slices of sourdough for dipping."
+    },
+    {
+      "type": "tip",
+      "title": "Use block feta",
+      "focus": [0.3, 0.6],
+      "voice": "Pro tip: buy block feta packed in brine. It whips up so much creamier."
+    },
+    {
+      "type": "reveal",
+      "title": "Look at that swirl",
+      "focus": [0.45, 0.42],
+      "voice": "Look at that creamy, tangy dip with sweet, blistered tomatoes. Absolutely irresistible!"
+    },
+    {
+      "type": "cta",
+      "title": "Save for\nyour next party",
+      "subtitle": "Follow for more dips",
+      "voice": "Save this for your next party, and follow for more easy appetizers."
+    }
+  ]
+}
