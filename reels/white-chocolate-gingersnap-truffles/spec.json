@@ -1,0 +1,96 @@
+{
+  "dish": "White Chocolate Gingersnap Truffles",
+  "images": [
+    "dish.jpg"
+  ],
+  "voice": {
+    "engine": "auto",
+    "voice": "af_heart",
+    "speed": 1.05
+  },
+  "sfx": true,
+  "music": null,
+  "scenes": [
+    {
+      "type": "hook",
+      "title": "Only 3\ningredients",
+      "subtitle": "No-bake gingersnap\ntruffles",
+      "voice": "Only three ingredients and no oven. These white chocolate gingersnap truffles are the easiest holiday treat you'll make.",
+      "videos": [
+        "clips/01-hook.mp4"
+      ]
+    },
+    {
+      "type": "ingredients",
+      "title": "You'll need",
+      "items": [
+        "16 oz gingersnaps",
+        "8 oz cream cheese",
+        "16 oz white chocolate",
+        "Cinnamon (optional)"
+      ],
+      "voice": "You'll need a pound of gingersnap cookies, an eight ounce block of softened cream cheese, a pound of white chocolate, and a pinch of cinnamon if you like.",
+      "videos": [
+        "clips/02-ingredients.mp4"
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Crush the cookies",
+      "voice": "Blitz the gingersnaps into fine crumbs, and save a few tablespoons for topping.",
+      "videos": [
+        "clips/03-crush.mp4"
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Mix, roll, freeze",
+      "voice": "Beat the crumbs with the cream cheese into a dough. Roll into one-inch balls and freeze for thirty minutes.",
+      "videos": [
+        "clips/04-roll.mp4"
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Dip & sprinkle",
+      "voice": "Melt the white chocolate in thirty-second bursts. Dip each ball, let the extra drip off, and sprinkle with crumbs before it sets.",
+      "videos": [
+        "clips/05-dip.mp4"
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Drizzle & chill",
+      "voice": "Drizzle a little more white chocolate on top, then chill for fifteen minutes until firm.",
+      "videos": [
+        "clips/06-drizzle.mp4"
+      ]
+    },
+    {
+      "type": "tip",
+      "title": "Glossy coating",
+      "voice": "Pro tip: if the chocolate is too thick, stir in a teaspoon of coconut oil for a smooth, glossy coat.",
+      "videos": [
+        "clips/07-tip.mp4"
+      ]
+    },
+    {
+      "type": "reveal",
+      "title": "Look inside",
+      "voice": "Look at that soft, spiced center under the snappy white chocolate shell!",
+      "videos": [
+        "clips/08-reveal.mp4"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Save for your\ncookie tray",
+      "subtitle": "Follow for festive treats",
+      "voice": "Save these for your holiday cookie tray, and follow for more festive treats.",
+      "videos": [
+        "clips/09-cta.mp4"
+      ]
+    }
+  ],
+  "video_generator": "vidIQ MiniMax H3, 9 x 4 s clips at 768p, 9:16"
+}
