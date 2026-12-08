@@ -1,0 +1,64 @@
+{
+  "dish": "Twisted Vanilla Candy Cane Cookies",
+  "images": ["dish.jpg"],
+  "voice": { "engine": "auto", "voice": "af_heart", "speed": 1.05 },
+  "sfx": true,
+  "music": null,
+  "scenes": [
+    {
+      "type": "hook",
+      "title": "Cutest cookie\non the tray",
+      "subtitle": "Twisted candy\ncane cookies",
+      "focus": [0.45, 0.6],
+      "voice": "These twisted candy cane cookies are the cutest thing on any holiday cookie tray, and they're easier than they look."
+    },
+    {
+      "type": "ingredients",
+      "title": "You'll need",
+      "items": ["1 cup butter, softened", "1 cup powdered sugar", "1 egg", "1½ tsp vanilla", "2½ cups flour", "½ tsp salt", "Red gel food coloring"],
+      "voice": "You'll need a cup of softened butter, a cup of powdered sugar, one egg, vanilla, two and a half cups of flour, salt, and red gel food coloring."
+    },
+    {
+      "type": "step",
+      "title": "Make the dough",
+      "focus": [0.57, 0.35],
+      "voice": "Beat the butter and powdered sugar until creamy. Mix in the egg and vanilla, then the flour and salt."
+    },
+    {
+      "type": "step",
+      "title": "Color half red",
+      "focus": [0.45, 0.72],
+      "voice": "Split the dough in half and knead red gel coloring into one half until it's bright and even."
+    },
+    {
+      "type": "step",
+      "title": "Roll & twist",
+      "focus": [0.4, 0.55],
+      "voice": "Roll a piece of each color into thin ropes. Twist them together and bend the top into a candy cane hook."
+    },
+    {
+      "type": "step",
+      "title": "Bake at 350°F",
+      "focus": [0.7, 0.2],
+      "voice": "Bake at three hundred fifty degrees for nine to eleven minutes, just until the bottoms turn lightly golden."
+    },
+    {
+      "type": "tip",
+      "title": "Chill if sticky",
+      "focus": [0.88, 0.6],
+      "voice": "Pro tip: if the dough gets sticky, chill it for fifteen minutes. The ropes roll so much easier."
+    },
+    {
+      "type": "reveal",
+      "title": "Look at\nthose swirls",
+      "focus": [0.45, 0.6],
+      "voice": "Look at those perfect red and white swirls. Soft, buttery, and full of vanilla!"
+    },
+    {
+      "type": "cta",
+      "title": "Save for\ncookie day",
+      "subtitle": "Follow for festive cookies",
+      "voice": "Save these for your holiday baking day, and follow for more festive cookies."
+    }
+  ]
+}
